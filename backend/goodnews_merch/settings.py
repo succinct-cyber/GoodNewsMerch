@@ -86,6 +86,7 @@ MIDDLEWARE = [
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
+    'goodnews_merch.middleware.NoIndexMiddleware',  # nothing served by Django should ever appear in Google
 ]
 
 ROOT_URLCONF = 'goodnews_merch.urls'

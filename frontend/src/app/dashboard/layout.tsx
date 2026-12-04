@@ -5,6 +5,7 @@ import { usePathname, useRouter } from 'next/navigation'
 import { FaHome, FaClipboardList, FaUserEdit, FaKey, FaPowerOff, FaUser } from 'react-icons/fa'
 import { useAuth } from '@/store/auth'
 import { useMounted } from '@/hooks/useMounted'
+import type { Metadata } from 'next'
 
 const LINKS = [
   { href: '/dashboard',                 label: 'Dashboard',       icon: FaHome,          exact: true },
@@ -12,6 +13,7 @@ const LINKS = [
   { href: '/dashboard/profile',         label: 'Edit Profile',    icon: FaUserEdit },
   { href: '/dashboard/change-password', label: 'Change Password', icon: FaKey },
 ]
+export const metadata: Metadata = { robots: { index: false, follow: false } }
 
 export default function DashboardLayout({ children }: { children: React.ReactNode }) {
   const { user, profile, isAuthenticated, logout, fetchMe } = useAuth()
