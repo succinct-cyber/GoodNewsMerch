@@ -1,7 +1,11 @@
 import Link from 'next/link'
 import { Metadata } from 'next'
 
-export const metadata: Metadata = { title: 'Fundraiser | GoodNews Merch' }
+export const metadata: Metadata = {
+  title: 'Fundraiser',
+  description: 'Details about how to contribute to the fundraiser and if you are a customer, how your purchase contributes to the cause.',
+  alternates: { canonical: '/fundraising' },
+}
 
 export default function FundraisingPage() {
   return (

@@ -5,5 +5,5 @@ export const API = process.env.NEXT_PUBLIC_API_URL!       // e.g. https://api.go
 // WhatsApp, Facebook and X expect a 1200×630 JPG. Cloudinary can crop one from any product photo.
 export const ogImage = (url?: string) =>
   url?.includes('/upload/')
-    ? url.replace('/upload/', '/upload/c_fill,w_1200,h_630,q_auto,f_jpg/')
+    ? url.replace('/upload/', '/upload/c_pad,w_1200,h_630,b_white,q_auto,f_jpg/')
     : url ?? `${SITE_URL}/og-default.jpg`                  // put a 1200×630 logo card at public/og-default.jpg

@@ -1,6 +1,11 @@
 import { Metadata } from 'next'
+import Link from 'next/link'
 
-export const metadata: Metadata = { title: 'Privacy Policy | GoodNews Merch' }
+export const metadata: Metadata = {
+  title: 'Privacy Policy',
+  description: 'How GoodNews Merch collects, uses and protects your personal information when you shop with us.',
+  alternates: { canonical: '/privacy' },
+}
 
 export default function PrivacyPage() {
   return (

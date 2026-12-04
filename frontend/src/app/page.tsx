@@ -1,8 +1,10 @@
-
+import type { Metadata } from 'next'
 import Link from 'next/link'
 import Image from 'next/image'
 import { Product } from '@/types'
 import ProductCard from '@/components/ui/ProductCard'
+
+export const metadata: Metadata = { alternates: { canonical: '/' } }
 
 const API =
   process.env.NEXT_PUBLIC_API_URL ||

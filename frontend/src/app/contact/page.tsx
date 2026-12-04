@@ -1,6 +1,11 @@
 import { Metadata } from 'next'
+import Link from 'next/link'
 
-export const metadata: Metadata = { title: 'Contact | GoodNews Merch' }
+export const metadata: Metadata = {
+  title: 'Contact Us',
+  description: 'Questions about an order, sizing or delivery? Contact GoodNews Merch and we will get back to you quickly.',
+  alternates: { canonical: '/contact' },
+}
 
 export default function ContactPage() {
   return (

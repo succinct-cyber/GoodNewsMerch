@@ -1,6 +1,11 @@
 import { Metadata } from 'next'
+import Link from 'next/link'
 
-export const metadata: Metadata = { title: 'Terms & Conditions | GoodNews Merch' }
+export const metadata: Metadata = {
+  title: 'Terms & Conditions',
+  description: 'The terms and conditions for ordering from GoodNews Merch, including payments, delivery and returns.',
+  alternates: { canonical: '/terms' },
+}
 
 export default function TermsPage() {
   return (
