@@ -25,7 +25,7 @@ async function getFeaturedProducts(): Promise<Product[]> {
     const list: Product[] = Array.isArray(data) ? data : data.results ?? []
     return list.slice(0, 3)
   } catch (e) {
-    console.error('[home] products fetch error', e)
+    console.error('[home] products fetch failed', res.status, `${API}/products/`)
     return []
   }
 }
