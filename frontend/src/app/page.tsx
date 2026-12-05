@@ -6,25 +6,26 @@ import ProductCard from '@/components/ui/ProductCard'
 
 export const metadata: Metadata = { alternates: { canonical: '/' } }
 
+export const dynamic = 'force-dynamic'
+
 const API =
   process.env.NEXT_PUBLIC_API_URL ||
   'https://goodnewsmerch.onrender.com/api'
 
 async function getFeaturedProducts(): Promise<Product[]> {
   try {
-    const res = await fetch(`${API}/products/`, {
-      next: { revalidate: 60 },
-    })
+    const res = await fetch(`${API}/products/`, { cache: 'no-store' })   
 
-    if (!res.ok) return []
+    if (!res.ok) {
+      console.error('[home] products fetch failed', res.status)         
+      return []
+    }
 
     const data = await res.json()
-    const list: Product[] = Array.isArray(data)
-      ? data
-      : data.results ?? []
-
+    const list: Product[] = Array.isArray(data) ? data : data.results ?? []
     return list.slice(0, 3)
-  } catch {
+  } catch (e) {
+    console.error('[home] products fetch error', e)
     return []
   }
 }
