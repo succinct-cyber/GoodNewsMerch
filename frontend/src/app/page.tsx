@@ -13,11 +13,12 @@ const API =
   'https://goodnewsmerch.onrender.com/api'
 
 async function getFeaturedProducts(): Promise<Product[]> {
+  const url = `${API}/products/`                       // declared outside try, so catch can use it too
   try {
-    const res = await fetch(`${API}/products/`, { cache: 'no-store' })   
+    const res = await fetch(url, { cache: 'no-store' })
 
     if (!res.ok) {
-      console.error('[home] products fetch failed', res.status)         
+      console.error('[home] products fetch failed', res.status, url)
       return []
     }
 
@@ -25,7 +26,7 @@ async function getFeaturedProducts(): Promise<Product[]> {
     const list: Product[] = Array.isArray(data) ? data : data.results ?? []
     return list.slice(0, 3)
   } catch (e) {
-    console.error('[home] products fetch failed', res.status, `${API}/products/`)
+    console.error('[home] products fetch error', url, e)
     return []
   }
 }
